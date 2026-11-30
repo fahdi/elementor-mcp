@@ -163,8 +163,8 @@ class EMCP_Tools_Database_Abilities {
 		if ( is_wp_error( $table ) ) {
 			return $table;
 		}
-		if ( EMCP_Tools_Database_Guard::is_protected( $table ) ) {
-			return new \WP_Error( 'protected_table', __( 'Writes to this table are not allowed.', 'emcp-tools' ) );
+		if ( EMCP_Tools_Database_Guard::is_write_protected( $table ) ) {
+			return new \WP_Error( 'protected_table', __( 'Raw writes to this table are not allowed (user, options and network tables). Use the dedicated option/user tools instead.', 'emcp-tools' ) );
 		}
 		$unknown = EMCP_Tools_Database_Guard::unknown_column( $table, array_keys( $data ) );
 		if ( $unknown ) {
@@ -233,8 +233,8 @@ class EMCP_Tools_Database_Abilities {
 		if ( is_wp_error( $table ) ) {
 			return $table;
 		}
-		if ( EMCP_Tools_Database_Guard::is_protected( $table ) ) {
-			return new \WP_Error( 'protected_table', __( 'Writes to this table are not allowed.', 'emcp-tools' ) );
+		if ( EMCP_Tools_Database_Guard::is_write_protected( $table ) ) {
+			return new \WP_Error( 'protected_table', __( 'Raw writes to this table are not allowed (user, options and network tables). Use the dedicated option/user tools instead.', 'emcp-tools' ) );
 		}
 		$unknown = EMCP_Tools_Database_Guard::unknown_column( $table, array_merge( array_keys( $data ), array_keys( $where ) ) );
 		if ( $unknown ) {
@@ -438,8 +438,8 @@ class EMCP_Tools_Database_Abilities {
 		if ( is_wp_error( $table ) ) {
 			return $table;
 		}
-		if ( EMCP_Tools_Database_Guard::is_protected( $table ) ) {
-			return new \WP_Error( 'protected_table', __( 'Writes to this table are not allowed.', 'emcp-tools' ) );
+		if ( EMCP_Tools_Database_Guard::is_write_protected( $table ) ) {
+			return new \WP_Error( 'protected_table', __( 'Raw writes to this table are not allowed (user, options and network tables). Use the dedicated option/user tools instead.', 'emcp-tools' ) );
 		}
 		$unknown = EMCP_Tools_Database_Guard::unknown_column( $table, array_keys( $where ) );
 		if ( $unknown ) {
